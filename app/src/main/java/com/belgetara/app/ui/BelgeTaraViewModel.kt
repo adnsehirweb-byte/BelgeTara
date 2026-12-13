@@ -15,6 +15,7 @@ import com.belgetara.app.data.local.ImageFilterType
 import com.belgetara.app.data.local.PageEntity
 import com.belgetara.app.engine.ImageProcessor
 import com.belgetara.app.engine.OcrEngine
+import com.belgetara.app.engine.OcrPageInput
 import com.belgetara.app.engine.PdfEngine
 import com.belgetara.app.engine.PdfQuality
 import kotlinx.coroutines.flow.Flow
@@ -125,8 +126,10 @@ class BelgeTaraViewModel(application: Application) : AndroidViewModel(applicatio
     fun runOcr(docWithPages: DocumentWithPages) {
         viewModelScope.launch {
             isBusy.value = true
-            val paths = docWithPages.sortedPages.map { it.processedPath }
-            val text = runCatching { OcrEngine.recognizePages(paths) }.getOrDefault("")
+            val inputs = docWithPages.sortedPages.map {
+                OcrPageInput(originalPath = it.originalPath, rotationDegrees = it.rotationDegrees)
+            }
+            val text = runCatching { OcrEngine.recognizePages(inputs) }.getOrDefault("")
             repo.updateDocument(docWithPages.document.copy(extractedText = text))
             isBusy.value = false
             toast(if (text.isBlank()) "Metin bulunamadı" else "Türkçe OCR tamamlandı")
