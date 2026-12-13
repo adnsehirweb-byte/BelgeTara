@@ -1,0 +1,1 @@
+# BelgeTara ProGuard

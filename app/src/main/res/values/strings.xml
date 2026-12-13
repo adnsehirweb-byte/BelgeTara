@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BelgeTara</string>
+    <string name="search_hint">Belge, klasör veya etiket ara…</string>
+    <string name="scan_camera">Belge Tara</string>
+    <string name="import_gallery">Galeriden Ekle</string>
+    <string name="tab_all">Tümü</string>
+    <string name="tab_favorites">Favoriler</string>
+    <string name="tab_trash">Çöp Kutusu</string>
+    <string name="empty_docs">Henüz taranmış belge yok. Kamerayla tarayarak veya galeriden ekleyerek başla.</string>
+    <string name="empty_trash">Çöp kutusu boş.</string>
+</resources>
